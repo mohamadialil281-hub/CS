@@ -17,6 +17,8 @@ h1{margin:0 0 8px;font-size:28px;letter-spacing:2px;color:#8ef0ad}
 p{font-size:13px;line-height:1.8;color:#d4dfeb}
 button{border:1px solid #71879a;border-radius:10px;background:#29445a;color:white;font-weight:bold;padding:11px 15px;font-size:14px}
 button:active{background:#52718a}
+select{background:#263f52;color:#fff;border:1px solid #71879a;border-radius:8px;padding:8px;font:inherit}
+label{font-size:13px;color:#e3edf5}
 #start{background:#19864c;border-color:#50c77f;font-size:17px;padding:13px 28px}
 #bottom{height:126px;flex:none;background:#17232e;display:flex;align-items:center;justify-content:space-around;padding:6px;gap:8px}
 .pad{display:grid;grid-template-columns:repeat(3,43px);grid-template-rows:repeat(2,42px);gap:3px}
@@ -31,7 +33,12 @@ button:active{background:#52718a}
 <div id="app">
 <header><span>BLOCK STRIKE</span><span>❤️ <b id="hp">100</b></span><span>☠ <b id="kills">0</b></span><span>🔫 <b id="ammo">30/90</b></span></header>
 <div id="view"><canvas id="game" width="800" height="500"></canvas>
-<div id="overlay"><div class="panel"><h1>BLOCK STRIKE</h1><p>نبرد اول‌شخص با دشمن‌های مکعبی!<br>حرکت کن، هدف بگیر و دشمن‌ها را از بین ببر.<br>نسخه آزمایشی آفلاین</p><button id="start">شروع بازی</button></div></div></div>
+<div id="overlay"><div class="panel"><h1>BLOCK STRIKE</h1><p>نبرد اول‌شخص آفلاین با ربات‌ها</p>
+<label>تعداد ربات‌ها:
+<select id="botCount"><option value="3">۳ ربات</option><option value="5" selected>۵ ربات</option><option value="8">۸ ربات</option><option value="10">۱۰ ربات</option></select></label>
+<br><br><label>درجه سختی:
+<select id="difficulty"><option value="easy">آسان</option><option value="normal" selected>متوسط</option><option value="hard">سخت</option></select></label>
+<br><br><button id="start">شروع بازی</button></div></div></div>
 <div id="bottom">
 <div class="pad"><span></span><button data-m="f">▲</button><span></span><button data-m="l">◀</button><button data-m="b">▼</button><button data-m="r">▶</button></div>
 <div class="actions"><button id="fire">شلیک 🔫</button><button id="reload">↻ تعویض خشاب</button></div>
@@ -44,10 +51,11 @@ const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),W=800,H
 const $=id=>document.getElementById(id);
 const map=["1111111111111111","1000000000000001","1011100101110001","1000100000010001","1000101100010001","1000000000000001","1011001110011001","1000000000000001","1001110001110001","1000000000000001","1111111111111111"];
 let p={x:2.5,y:2.5,a:0},hp=100,kills=0,ammo=30,reserve=90,active=false,flash=0,foes=[],held={},last=0;
+let enemyCount=5,difficulty='normal',lastDamage=0;
 const wall=(x,y)=>map[Math.floor(y)]?.[Math.floor(x)]!=='0';
-function spawn(){foes=[];for(let i=0;i<7;i++){let x,y,n=0;do{x=2+Math.random()*11;y=1.5+Math.random()*8;n++}while((wall(x,y)||Math.hypot(x-p.x,y-p.y)<3)&&n<100);foes.push({x,y,hp:2,alive:true})}}
+function spawn(){foes=[];for(let i=0;i<enemyCount;i++){let x,y,n=0;do{x=2+Math.random()*11;y=1.5+Math.random()*8;n++}while((wall(x,y)||Math.hypot(x-p.x,y-p.y)<3)&&n<100);foes.push({x,y,hp:2,alive:true})}}
 function hud(){$('hp').textContent=hp;$('kills').textContent=kills;$('ammo').textContent=ammo+'/'+reserve}
-function start(){p={x:2.5,y:2.5,a:0};hp=100;kills=0;ammo=30;reserve=90;spawn();active=true;$('overlay').style.display='none';hud()}
+function start(){enemyCount=Number($('botCount').value);difficulty=$('difficulty').value;p={x:2.5,y:2.5,a:0};hp=100;kills=0;ammo=30;reserve=90;lastDamage=Date.now();spawn();active=true;$('overlay').style.display='none';hud()}
 function move(f,s){let nx=p.x+Math.cos(p.a)*f-Math.sin(p.a)*s,ny=p.y+Math.sin(p.a)*f+Math.cos(p.a)*s;if(!wall(nx,p.y))p.x=nx;if(!wall(p.x,ny))p.y=ny}
 function reload(){if(!active||ammo===30||reserve===0)return;let n=Math.min(30-ammo,reserve);ammo+=n;reserve-=n;hud()}
 function shoot(){if(!active||Date.now()-last<180)return;last=Date.now();if(!ammo){$('hint').textContent='خشاب خالی است؛ تعویض خشاب کن';return}ammo--;flash=7;let target=null,best=99;
@@ -70,7 +78,8 @@ ctx.fillStyle='#1b2525';ctx.fillRect(sx-sz*.45,top+sz*.47,sz*.16,sz*.5);ctx.fill
 ctx.strokeStyle='#e8f1f3';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(385,250);ctx.lineTo(415,250);ctx.moveTo(400,235);ctx.lineTo(400,265);ctx.stroke();
 ctx.fillStyle='#20252a';ctx.fillRect(344,405,112,95);ctx.fillStyle='#69747c';ctx.fillRect(365,380,70,120);ctx.fillStyle='#303940';ctx.fillRect(386,365,28,40);ctx.fillStyle='#111';ctx.fillRect(392,360,16,32);
 if(flash>0){ctx.fillStyle='#ffdb75';ctx.beginPath();ctx.arc(400,345,flash*3,0,Math.PI*2);ctx.fill();flash--}
-if(active&&Math.random()<.0018){hp=Math.max(0,hp-5);hud();if(hp===0){active=false;$('overlay').style.display='flex';$('overlay').querySelector('h1').textContent='GAME OVER';$('overlay').querySelector('p').textContent='تعداد حذف دشمنان: '+kills+' — دوباره تلاش کن';$('start').textContent='شروع دوباره'}}
+const now=Date.now(),damageEvery=difficulty==='easy'?2600:difficulty==='hard'?850:1500,damage=difficulty==='easy'?3:difficulty==='hard'?9:5;
+if(active&&now-lastDamage>damageEvery&&Math.random()<(difficulty==='easy'?.35:difficulty==='hard'?.9:.65)){lastDamage=now;hp=Math.max(0,hp-damage);hud();if(hp===0){active=false;$('overlay').style.display='flex';$('overlay').querySelector('h1').textContent='GAME OVER';$('overlay').querySelector('p').textContent='تعداد حذف دشمنان: '+kills+' — دوباره تلاش کن';$('start').textContent='شروع دوباره'}}
 requestAnimationFrame(render)}
 function keydown(e){let k=e.key.toLowerCase();if(['w','a','s','d',' ','arrowleft','arrowright'].includes(k))e.preventDefault();held[k]=true;if(k===' ')shoot();if(k==='r')reload()}
 function keyup(e){held[e.key.toLowerCase()]=false}
