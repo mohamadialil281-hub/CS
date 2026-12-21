@@ -84,7 +84,11 @@ requestAnimationFrame(render)}
 function keydown(e){let k=e.key.toLowerCase();if(['w','a','s','d',' ','arrowleft','arrowright'].includes(k))e.preventDefault();held[k]=true;if(k===' ')shoot();if(k==='r')reload()}
 function keyup(e){held[e.key.toLowerCase()]=false}
 window.addEventListener('keydown',keydown);window.addEventListener('keyup',keyup);
-setInterval(()=>{if(!active)return;if(held.w||held.arrowup)move(.075,0);if(held.s||held.arrowdown)move(-.075,0);if(held.a)move(0,-.065);if(held.d)move(0,.065);if(held.arrowleft)p.a-=.055;if(held.arrowright)p.a+=.055;if(held.l)p.a-=.055;if(held.r)p.a+=.055},25);
+setInterval(()=>{if(!active)return;
+if(held.w||held.arrowup)move(.075,0);if(held.s||held.arrowdown)move(-.075,0);if(held.a)move(0,-.065);if(held.d)move(0,.065);if(held.arrowleft)p.a-=.055;if(held.arrowright)p.a+=.055;if(held.l)p.a-=.055;if(held.r)p.a+=.055;
+const botSpeed=difficulty==='easy'?.006:difficulty==='hard'?.018:.011;
+for(const e of foes){if(!e.alive)continue;const dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy);if(d>1.15){const nx=e.x+dx/d*botSpeed,ny=e.y+dy/d*botSpeed;if(!wall(nx,e.y))e.x=nx;if(!wall(e.x,ny))e.y=ny;}}
+},25);
 document.querySelectorAll('[data-m]').forEach(b=>{let k=b.dataset.m;b.addEventListener('pointerdown',e=>{e.preventDefault();held[k]=true});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>held[k]=false))});
 $('start').onclick=start;$('fire').onclick=shoot;$('reload').onclick=reload;
 let dragging=false,lastX=0;canvas.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX});canvas.addEventListener('pointermove',e=>{if(dragging&&active){p.a+=(e.clientX-lastX)*.009;lastX=e.clientX}});canvas.addEventListener('pointerup',()=>dragging=false);canvas.addEventListener('pointercancel',()=>dragging=false);
