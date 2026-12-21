@@ -1,98 +1,46 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>BLOCK STRIKE</title>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>BLOCK STRIKE 3D</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10151b;color:#fff;font-family:Tahoma,Arial,sans-serif;touch-action:none}
-#app{height:100dvh;display:flex;flex-direction:column;background:#111923}
-header{height:44px;flex:none;display:flex;align-items:center;justify-content:space-around;background:#182532;font-size:12px;font-weight:bold}
-header b{color:#8df0ad}
-#view{position:relative;flex:1;min-height:0;background:#252b30}
-canvas{width:100%;height:100%;display:block}
-#overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#08111bd9;text-align:center;padding:20px}
-.panel{max-width:360px;background:#1a2938;border:1px solid #536a7c;border-radius:14px;padding:20px;box-shadow:0 12px 40px #0008}
-h1{margin:0 0 8px;font-size:28px;letter-spacing:2px;color:#8ef0ad}
-p{font-size:13px;line-height:1.8;color:#d4dfeb}
-button{border:1px solid #71879a;border-radius:10px;background:#29445a;color:white;font-weight:bold;padding:11px 15px;font-size:14px}
-button:active{background:#52718a}
-select{background:#263f52;color:#fff;border:1px solid #71879a;border-radius:8px;padding:8px;font:inherit}
-label{font-size:13px;color:#e3edf5}
-#start{background:#19864c;border-color:#50c77f;font-size:17px;padding:13px 28px}
-#bottom{height:126px;flex:none;background:#17232e;display:flex;align-items:center;justify-content:space-around;padding:6px;gap:8px}
-.pad{display:grid;grid-template-columns:repeat(3,43px);grid-template-rows:repeat(2,42px);gap:3px}
-.pad button{padding:0;font-size:19px;background:#30475a}
-.actions{display:flex;flex-direction:column;gap:7px;align-items:center}
-#fire{background:#a83c36;font-size:18px;padding:16px 21px;border-radius:50%}
-#reload{font-size:12px;padding:8px 12px}
-#hint{font-size:10px;color:#aab8c5;text-align:center}
-</style>
-</head>
-<body>
-<div id="app">
-<header><span>BLOCK STRIKE</span><span>❤️ <b id="hp">100</b></span><span>☠ <b id="kills">0</b></span><span>🔫 <b id="ammo">30/90</b></span></header>
-<div id="view"><canvas id="game" width="800" height="500"></canvas>
-<div id="overlay"><div class="panel"><h1>BLOCK STRIKE</h1><p>نبرد اول‌شخص آفلاین با ربات‌ها</p>
-<label>تعداد ربات‌ها:
-<select id="botCount"><option value="3">۳ ربات</option><option value="5" selected>۵ ربات</option><option value="8">۸ ربات</option><option value="10">۱۰ ربات</option></select></label>
-<br><br><label>درجه سختی:
-<select id="difficulty"><option value="easy">آسان</option><option value="normal" selected>متوسط</option><option value="hard">سخت</option></select></label>
-<br><br><button id="start">شروع بازی</button></div></div></div>
-<div id="bottom">
-<div class="pad"><span></span><button data-m="f">▲</button><span></span><button data-m="l">◀</button><button data-m="b">▼</button><button data-m="r">▶</button></div>
-<div class="actions"><button id="fire">شلیک 🔫</button><button id="reload">↻ تعویض خشاب</button></div>
-<div id="hint">حرکت با دکمه‌ها<br>چرخش با ◀ ▶</div>
-</div>
-</div>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101820;color:#fff;font-family:Tahoma,Arial;touch-action:none}#app{height:100dvh;display:flex;flex-direction:column}header{height:42px;display:flex;justify-content:space-around;align-items:center;background:#15232e;font-size:12px;font-weight:bold}b{color:#8ef0ad}#view{position:relative;flex:1;min-height:0}canvas{width:100%;height:100%;display:block}#overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#06101bdc;text-align:center;padding:15px}.panel{background:#1b2b3a;border:1px solid #637c90;border-radius:14px;padding:20px;max-width:360px}h1{color:#8ef0ad;margin:0 0 8px;letter-spacing:2px}p{font-size:13px;line-height:1.8;color:#d4e0e9}button,select{background:#29465b;color:white;border:1px solid #8197a8;border-radius:9px;padding:10px;font-weight:bold;font-size:14px}#start{background:#16844b;padding:12px 30px;font-size:17px}label{font-size:13px}#bottom{height:120px;display:flex;align-items:center;justify-content:space-around;background:#15232e;padding:5px;gap:5px}.pad{display:grid;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,40px);gap:3px}.pad button{padding:0;font-size:18px}.actions{display:flex;flex-direction:column;gap:7px;align-items:center}#fire{background:#a83d36;border-radius:50%;padding:15px 20px}#hint{font-size:10px;color:#b6c4ce;text-align:center}
+</style></head><body><div id="app"><header><span>BLOCK STRIKE 3D</span><span>❤️ <b id="hp">100</b></span><span>☠ <b id="kills">0</b></span><span>🔫 <b id="ammo">30/90</b></span></header>
+<div id="view"><canvas id="game"></canvas><div id="overlay"><div class="panel"><h1>BLOCK STRIKE</h1><p>نسخه سه‌بعدی آفلاین — نبرد با ربات‌ها</p><label>تعداد ربات‌ها: <select id="botCount"><option>3</option><option selected>5</option><option>8</option><option>10</option></select></label><br><br><label>درجه سختی: <select id="difficulty"><option value="easy">آسان</option><option value="normal" selected>متوسط</option><option value="hard">سخت</option></select></label><br><br><button id="start">شروع بازی</button></div></div></div>
+<div id="bottom"><div class="pad"><span></span><button data-m="f">▲</button><span></span><button data-m="l">◀</button><button data-m="b">▼</button><button data-m="r">▶</button></div><div class="actions"><button id="fire">شلیک 🔫</button><button id="reload">↻ خشاب</button></div><div id="hint">حرکت و چرخش با دکمه‌ها<br>برای نگاه، صفحه را بکش</div></div></div>
 <script>
-(()=> {
-const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),W=800,H=500;
-const $=id=>document.getElementById(id);
-const map=["1111111111111111","1000000000000001","1011100101110001","1000100000010001","1000101100010001","1000000000000001","1011001110011001","1000000000000001","1001110001110001","1000000000000001","1111111111111111"];
-let p={x:2.5,y:2.5,a:0},hp=100,kills=0,ammo=30,reserve=90,active=false,flash=0,foes=[],held={},last=0;
-let enemyCount=5,difficulty='normal',lastDamage=0;
-const wall=(x,y)=>map[Math.floor(y)]?.[Math.floor(x)]!=='0';
-function spawn(){foes=[];for(let i=0;i<enemyCount;i++){let x,y,n=0;do{x=2+Math.random()*11;y=1.5+Math.random()*8;n++}while((wall(x,y)||Math.hypot(x-p.x,y-p.y)<3)&&n<100);foes.push({x,y,hp:2,alive:true})}}
+(()=>{const canvas=document.getElementById('game'),gl=canvas.getContext('webgl',{antialias:true});const $=id=>document.getElementById(id);if(!gl){$('hint').textContent='مرورگر از WebGL پشتیبانی نمی‌کند';return}
+const vs='attribute vec3 aPos;uniform mat4 uMVP;uniform vec3 uColor;varying vec3 vColor;void main(){gl_Position=uMVP*vec4(aPos,1.0);vColor=uColor;}';
+const fs='precision mediump float;varying vec3 vColor;void main(){gl_FragColor=vec4(vColor,1.0);}';
+function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s}
+const prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);gl.useProgram(prog);
+const verts=[];const faces=[[0,1,2,0,2,3],[4,6,5,4,7,6],[0,4,5,0,5,1],[2,6,7,2,7,3],[0,3,7,0,7,4],[1,5,6,1,6,2]];
+const corners=[[-.5,-.5,-.5],[.5,-.5,-.5],[.5,.5,-.5],[-.5,.5,-.5],[-.5,-.5,.5],[.5,-.5,.5],[.5,.5,.5],[-.5,.5,.5]];
+for(const f of faces)for(const i of f)verts.push(...corners[i]);
+const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);
+const pos=gl.getAttribLocation(prog,'aPos'),um=gl.getUniformLocation(prog,'uMVP'),uc=gl.getUniformLocation(prog,'uColor');gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,3,gl.FLOAT,false,0,0);gl.enable(gl.DEPTH_TEST);
+function mul(a,b){let o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o}
+function perspective(f,asp,n,z){let t=1/Math.tan(f/2),o=new Float32Array(16);o[0]=t/asp;o[5]=t;o[10]=(z+n)/(n-z);o[11]=-1;o[14]=2*z*n/(n-z);return o}
+function look(eye,center){let z=norm(sub(eye,center)),x=norm(cross([0,1,0],z)),y=cross(z,x),o=new Float32Array(16);o[0]=x[0];o[1]=y[0];o[2]=z[0];o[4]=x[1];o[5]=y[1];o[6]=z[1];o[8]=x[2];o[9]=y[2];o[10]=z[2];o[12]=-dot(x,eye);o[13]=-dot(y,eye);o[14]=-dot(z,eye);o[15]=1;return o}
+const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>{let d=Math.hypot(...a)||1;return a.map(v=>v/d)};
+function model(x,y,z,sx,sy,sz){let m=new Float32Array(16);m[0]=sx;m[5]=sy;m[10]=sz;m[12]=x;m[13]=y;m[14]=z;m[15]=1;return m}
+function draw(mvp,color){gl.uniformMatrix4fv(um,false,mvp);gl.uniform3fv(uc,color);gl.drawArrays(gl.TRIANGLES,0,36)}
+const walls=[];for(let z=0;z<12;z++)for(let x=0;x<16;x++)if(x===0||z===0||x===15||z===11||((x===4||x===10)&&z>2&&z<9&&z!==5)||((z===4||z===8)&&x>5&&x<10))walls.push([x,z]);
+let player={x:2.5,z:2.5,yaw:0},bots=[],hp=100,kills=0,ammo=30,reserve=90,active=false,diff='normal',lastShot=0,lastHit=0,flash=0,held={};
+function wall(x,z){return x<.3||z<.3||x>14.7||z>10.7||walls.some(w=>Math.abs(w[0]+.5-x)<.49&&Math.abs(w[1]+.5-z)<.49)}
+function spawn(){bots=[];for(let i=0;i<+$('botCount').value;i++){let x,z,n=0;do{x=2+Math.random()*11;z=1.5+Math.random()*8;n++}while((wall(x,z)||Math.hypot(x-player.x,z-player.z)<3)&&n<200);bots.push({x,z,hp:3,alive:true})}}
 function hud(){$('hp').textContent=hp;$('kills').textContent=kills;$('ammo').textContent=ammo+'/'+reserve}
-function start(){enemyCount=Number($('botCount').value);difficulty=$('difficulty').value;p={x:2.5,y:2.5,a:0};hp=100;kills=0;ammo=30;reserve=90;lastDamage=Date.now();spawn();active=true;$('overlay').style.display='none';hud()}
-function move(f,s){let nx=p.x+Math.cos(p.a)*f-Math.sin(p.a)*s,ny=p.y+Math.sin(p.a)*f+Math.cos(p.a)*s;if(!wall(nx,p.y))p.x=nx;if(!wall(p.x,ny))p.y=ny}
-function reload(){if(!active||ammo===30||reserve===0)return;let n=Math.min(30-ammo,reserve);ammo+=n;reserve-=n;hud()}
-function shoot(){if(!active||Date.now()-last<180)return;last=Date.now();if(!ammo){$('hint').textContent='خشاب خالی است؛ تعویض خشاب کن';return}ammo--;flash=7;let target=null,best=99;
-for(let e of foes){if(!e.alive)continue;let dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy),a=Math.atan2(dy,dx)-p.a;while(a>Math.PI)a-=2*Math.PI;while(a< -Math.PI)a+=2*Math.PI;if(Math.abs(a)<.085&&d<best){let blocked=false;for(let t=.15;t<d;t+=.1)if(wall(p.x+Math.cos(p.a+a)*t,p.y+Math.sin(p.a+a)*t)){blocked=true;break}if(!blocked){target=e;best=d}}}
-if(target){target.hp--;if(target.hp<=0){target.alive=false;kills++;$('hint').textContent='دشمن حذف شد!'}else $('hint').textContent='اصابت کردی!'}else $('hint').textContent='خطا رفت؛ نشانه را تنظیم کن';
-if(foes.every(e=>!e.alive)){spawn();$('hint').textContent='موج جدید دشمنان رسید!'}hud()}
-function render(){
-let sky=ctx.createLinearGradient(0,0,0,H/2);sky.addColorStop(0,'#506c80');sky.addColorStop(1,'#c4a77b');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H/2);
-let floor=ctx.createLinearGradient(0,H/2,0,H);floor.addColorStop(0,'#77705f');floor.addColorStop(1,'#292d31');ctx.fillStyle=floor;ctx.fillRect(0,H/2,W,H/2);
-let z=new Float32Array(W);
-for(let x=0;x<W;x++){let ra=p.a+Math.atan((x-W/2)/420),dx=Math.cos(ra),dy=Math.sin(ra),dist=0,hit=false;while(dist<18&&!hit){dist+=.035;if(wall(p.x+dx*dist,p.y+dy*dist))hit=true}let corrected=dist*Math.cos(ra-p.a);z[x]=corrected;let h=Math.min(H,420/(corrected+.08)),top=(H-h)/2,side=Math.abs(Math.sin(ra))*22,shade=Math.max(35,180-corrected*10-side);ctx.fillStyle=`rgb(${shade},${shade*.83},${shade*.65})`;ctx.fillRect(x,top,1,h);if(Math.floor((p.x+dx*dist)*2)%2===0) {ctx.fillStyle='rgba(20,20,20,.12)';ctx.fillRect(x,top,1,h)}}
-for(let e of foes){if(!e.alive)continue;let dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy),a=Math.atan2(dy,dx)-p.a;while(a>Math.PI)a-=2*Math.PI;while(a< -Math.PI)a+=2*Math.PI;if(Math.abs(a)>.95)continue;let sx=W/2+Math.tan(a)*420,sz=Math.min(180,115/(d+.1));if(sx<0||sx>=W)continue;if(d>z[Math.floor(sx)]-.15)continue;
-let top=H/2-sz*1.35;
-ctx.fillStyle='#202a27';ctx.fillRect(sx-sz*.35,top-sz*.15,sz*.7,sz*.55);
-ctx.fillStyle='#4b9b57';ctx.fillRect(sx-sz*.36,top+sz*.4,sz*.72,sz*.72);
-ctx.fillStyle='#28603d';ctx.fillRect(sx-sz*.36,top+sz*1.05,sz*.28,sz*.65);ctx.fillRect(sx+sz*.08,top+sz*1.05,sz*.28,sz*.65);
-ctx.fillStyle='#e7d2a4';ctx.fillRect(sx-sz*.24,top+sz*.03,sz*.12,sz*.1);ctx.fillRect(sx+sz*.12,top+sz*.03,sz*.12,sz*.1);
-ctx.fillStyle='#1b2525';ctx.fillRect(sx-sz*.45,top+sz*.47,sz*.16,sz*.5);ctx.fillRect(sx+sz*.29,top+sz*.47,sz*.16,sz*.5);
-}
-ctx.strokeStyle='#e8f1f3';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(385,250);ctx.lineTo(415,250);ctx.moveTo(400,235);ctx.lineTo(400,265);ctx.stroke();
-ctx.fillStyle='#20252a';ctx.fillRect(344,405,112,95);ctx.fillStyle='#69747c';ctx.fillRect(365,380,70,120);ctx.fillStyle='#303940';ctx.fillRect(386,365,28,40);ctx.fillStyle='#111';ctx.fillRect(392,360,16,32);
-if(flash>0){ctx.fillStyle='#ffdb75';ctx.beginPath();ctx.arc(400,345,flash*3,0,Math.PI*2);ctx.fill();flash--}
-const now=Date.now(),damageEvery=difficulty==='easy'?2600:difficulty==='hard'?850:1500,damage=difficulty==='easy'?3:difficulty==='hard'?9:5;
-if(active&&now-lastDamage>damageEvery&&Math.random()<(difficulty==='easy'?.35:difficulty==='hard'?.9:.65)){lastDamage=now;hp=Math.max(0,hp-damage);hud();if(hp===0){active=false;$('overlay').style.display='flex';$('overlay').querySelector('h1').textContent='GAME OVER';$('overlay').querySelector('p').textContent='تعداد حذف دشمنان: '+kills+' — دوباره تلاش کن';$('start').textContent='شروع دوباره'}}
+function start(){player={x:2.5,z:2.5,yaw:0};hp=100;kills=0;ammo=30;reserve=90;diff=$('difficulty').value;lastHit=Date.now();spawn();active=true;$('overlay').style.display='none';$('hint').textContent='ربات‌ها را هدف بگیر';hud()}
+function shoot(){if(!active||Date.now()-lastShot<180)return;lastShot=Date.now();if(!ammo){$('hint').textContent='خشاب خالی است';return}ammo--;flash=1;let target=null,best=99;for(let b of bots){if(!b.alive)continue;let dx=b.x-player.x,dz=b.z-player.z,d=Math.hypot(dx,dz),a=Math.atan2(dx,-dz)-player.yaw;a=Math.atan2(Math.sin(a),Math.cos(a));if(Math.abs(a)<.10&&d<best){target=b;best=d}}if(target){target.hp--;if(target.hp<=0){target.alive=false;kills++;$('hint').textContent='هدف حذف شد'}else $('hint').textContent='اصابت!'}else $('hint').textContent='خطا رفت';if(bots.every(b=>!b.alive)){spawn();$('hint').textContent='موج جدید ربات‌ها'}hud()}
+function reload(){if(active&&ammo<30&&reserve){let n=Math.min(30-ammo,reserve);ammo+=n;reserve-=n;hud()}}
+function move(f,s){let dx=-Math.sin(player.yaw)*f+Math.cos(player.yaw)*s,dz=-Math.cos(player.yaw)*f-Math.sin(player.yaw)*s;if(!wall(player.x+dx,player.z))player.x+=dx;if(!wall(player.x,player.z+dz))player.z+=dz}
+function resize(){let r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.max(1,Math.floor(r.width*d));canvas.height=Math.max(1,Math.floor(r.height*d));gl.viewport(0,0,canvas.width,canvas.height)}new ResizeObserver(resize).observe(canvas);resize();
+function render(){if(!gl)return;gl.clearColor(.32,.43,.49,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);let asp=canvas.width/canvas.height,proj=perspective(1.08,asp,.08,70),eye=[player.x,1.65,player.z],dir=[-Math.sin(player.yaw),-.08,-Math.cos(player.yaw)],view=look(eye,add(eye,dir)),vp=mul(proj,view);const cube=(x,y,z,sx,sy,sz,c)=>draw(mul(vp,model(x,y,z,sx,sy,sz)),c),add=(a,b)=>a.map((v,i)=>v+b[i]);
+cube(7.5,-.12,5.5,16,.2,12,[.28,.30,.29]);
+for(let [x,z] of walls){cube(x+.5,1.35,z+.5,1,2.7,1,[.40,.43,.44]);cube(x+.5,2.75,z+.5,1.02,.08,1.02,[.22,.25,.27])}
+for(let b of bots){if(!b.alive)continue;cube(b.x,.72,b.z,.62,1.1,.42,[.18,.34,.25]);cube(b.x,1.48,b.z,.48,.48,.48,[.20,.48,.29]);cube(b.x-.13,1.52,b.z-.245,.07,.06,.025,[.9,.8,.55]);cube(b.x+.13,1.52,b.z-.245,.07,.06,.025,[.9,.8,.55]);cube(b.x-.2,.12,b.z,.19,.48,.25,[.12,.20,.17]);cube(b.x+.2,.12,b.z,.19,.48,.25,[.12,.20,.17])}
+cube(player.x+.34*Math.cos(player.yaw),1.05,player.z-.34*Math.cos(player.yaw),.22,.22,.72,[.12,.14,.16]);cube(player.x+.34*Math.cos(player.yaw),.9,player.z-.34*Math.cos(player.yaw),.34,.12,.38,flash?[1,.65,.2]:[.25,.29,.31]);
+const now=Date.now(),interval=diff==='easy'?3000:diff==='hard'?950:1700,damage=diff==='easy'?3:diff==='hard'?9:5;if(active&&now-lastHit>interval&&Math.random()<(diff==='easy'?.32:diff==='hard'?.85:.6)){lastHit=now;hp=Math.max(0,hp-damage);hud();if(!hp){active=false;$('overlay').style.display='flex';$('overlay').querySelector('h1').textContent='GAME OVER';$('overlay').querySelector('p').textContent='حذف ربات‌ها: '+kills;$('start').textContent='شروع دوباره'}}
 requestAnimationFrame(render)}
-function keydown(e){let k=e.key.toLowerCase();if(['w','a','s','d',' ','arrowleft','arrowright'].includes(k))e.preventDefault();held[k]=true;if(k===' ')shoot();if(k==='r')reload()}
-function keyup(e){held[e.key.toLowerCase()]=false}
-window.addEventListener('keydown',keydown);window.addEventListener('keyup',keyup);
-setInterval(()=>{if(!active)return;
-if(held.w||held.arrowup)move(.075,0);if(held.s||held.arrowdown)move(-.075,0);if(held.a)move(0,-.065);if(held.d)move(0,.065);if(held.arrowleft)p.a-=.055;if(held.arrowright)p.a+=.055;if(held.l)p.a-=.055;if(held.r)p.a+=.055;
-const botSpeed=difficulty==='easy'?.006:difficulty==='hard'?.018:.011;
-for(const e of foes){if(!e.alive)continue;const dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy);if(d>1.15){const nx=e.x+dx/d*botSpeed,ny=e.y+dy/d*botSpeed;if(!wall(nx,e.y))e.x=nx;if(!wall(e.x,ny))e.y=ny;}}
-},25);
-document.querySelectorAll('[data-m]').forEach(b=>{let k=b.dataset.m;b.addEventListener('pointerdown',e=>{e.preventDefault();held[k]=true});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>held[k]=false))});
-$('start').onclick=start;$('fire').onclick=shoot;$('reload').onclick=reload;
-let dragging=false,lastX=0;canvas.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX});canvas.addEventListener('pointermove',e=>{if(dragging&&active){p.a+=(e.clientX-lastX)*.009;lastX=e.clientX}});canvas.addEventListener('pointerup',()=>dragging=false);canvas.addEventListener('pointercancel',()=>dragging=false);
-render();
-})();
-</script>
-</body></html>
+const tick=()=>{if(active){if(held.f)move(.10,0);if(held.b)move(-.09,0);if(held.l)player.yaw-=.055;if(held.r)player.yaw+=.055;let speed=diff==='hard'?.026:diff==='easy'?.012:.018;for(let b of bots){if(!b.alive)continue;let dx=player.x-b.x,dz=player.z-b.z,d=Math.hypot(dx,dz);if(d>1.5){let nx=b.x+dx/d*speed,nz=b.z+dz/d*speed;if(!wall(nx,b.z))b.x=nx;if(!wall(b.x,nz))b.z=nz}}}setTimeout(tick,25)};tick();
+window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(k==='w'||k==='arrowup')held.f=true;if(k==='s'||k==='arrowdown')held.b=true;if(k==='a'||k==='arrowleft')held.l=true;if(k==='d'||k==='arrowright')held.r=true;if(k===' ')shoot();if(k==='r')reload()});window.addEventListener('keyup',e=>{let k=e.key.toLowerCase();if(k==='w'||k==='arrowup')held.f=false;if(k==='s'||k==='arrowdown')held.b=false;if(k==='a'||k==='arrowleft')held.l=false;if(k==='d'||k==='arrowright')held.r=false});
+document.querySelectorAll('[data-m]').forEach(el=>{let k=el.dataset.m==='f'?'f':el.dataset.m==='b'?'b':el.dataset.m;el.addEventListener('pointerdown',e=>{e.preventDefault();held[k]=true});['pointerup','pointercancel','pointerleave'].forEach(ev=>el.addEventListener(ev,()=>held[k]=false))});
+$('start').onclick=start;$('fire').onclick=shoot;$('reload').onclick=reload;let drag=false,lastX=0;canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX});canvas.addEventListener('pointermove',e=>{if(drag&&active){player.yaw+=(e.clientX-lastX)*.008;lastX=e.clientX}});canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointercancel',()=>drag=false);render();
+})();</script></body></html>
