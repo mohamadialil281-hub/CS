@@ -21,7 +21,7 @@ class PixelMonitorService : Service() {
     private var display: VirtualDisplay? = null
     private var reader: ImageReader? = null
     private val handler = Handler(Looper.getMainLooper())
-    private var lastTriggered = mutableMapOf<Int,Long>()
+    private val previousMatch = mutableMapOf<Int,Boolean>()
     private var sensors = emptyList<Sensor>()
     private var width = 0
     private var height = 0
@@ -67,10 +67,11 @@ class PixelMonitorService : Service() {
                                 val tg = (s.targetColor shr 8) and 255
                                 val tb = s.targetColor and 255
                                 val match = kotlin.math.abs(r-tr)<=24 && kotlin.math.abs(g-tg)<=24 && kotlin.math.abs(b-tb)<=24
-                                if (match && now-(lastTriggered[s.id] ?: 0L)>700) {
+                                val wasMatch = previousMatch[s.id] ?: false
+                                if (match && !wasMatch) {
                                     ClickAccessibilityService.instance?.tap(s.clickX,s.clickY)
-                                    lastTriggered[s.id]=now
                                 }
+                                previousMatch[s.id] = match
                             }
                         }
                     }
